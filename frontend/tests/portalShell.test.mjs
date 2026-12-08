@@ -38,7 +38,7 @@ after(async () => {
   await viteServer?.close();
 });
 
-test("CompanyPortal renders realistic enterprise intranet header, welcome section, quick services, and announcements", () => {
+test("CompanyPortal renders Meridian Workspace header, welcome hero, and three service cards", () => {
   const html = renderToStaticMarkup(
     React.createElement(CompanyPortal, {
       onOpenAssistant: () => {},
@@ -48,10 +48,24 @@ test("CompanyPortal renders realistic enterprise intranet header, welcome sectio
 
   assert.equal(html.includes("Meridian Workspace"), true);
   assert.equal(html.includes("Employee Intranet"), true);
-  assert.equal(html.includes("IT Service Desk"), true);
-  assert.equal(html.includes("People &amp; HR Hub"), true);
-  assert.equal(html.includes("Company Announcements"), true);
-  assert.equal(html.includes("Open IT Help Assistant"), true);
+  assert.equal(html.includes("Home"), true);
+  assert.equal(html.includes("Services"), true);
+  assert.equal(html.includes("Resources"), true);
+  assert.equal(html.includes("Welcome to"), true);
+  assert.equal(html.includes("Meridian"), true);
+  assert.equal(html.includes("Workspace"), true);
+  assert.equal(html.includes("Your Employee Intranet"), true);
+  assert.equal(html.includes("Sarah Jenkins"), true);
+  assert.equal(
+    html.includes("Your single place for IT support, employee services, and company resources."),
+    true
+  );
+  assert.equal(html.includes("Get IT Help"), true);
+  assert.equal(html.includes("View Services"), true);
+  assert.equal(html.includes("IT Support"), true);
+  assert.equal(html.includes("Employee Services"), true);
+  assert.equal(html.includes("Company Resources"), true);
+  assert.equal(html.includes("Company Announcements"), false);
   assert.equal(html.includes("portal-shell--dimmed"), false);
 });
 
