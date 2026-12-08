@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local environment overrides
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*

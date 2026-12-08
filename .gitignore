@@ -1,0 +1,24 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite database files
+backend/data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3
+
+# Local ChromaDB persistence & downloaded model weights/caches
+backend/data/chroma_db/
+backend/data/models/
+.cache/
+huggingface/
+*.safetensors
+*.bin
