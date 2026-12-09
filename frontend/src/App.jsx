@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, ShieldCheck, X } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import ChatInput from "./components/ChatInput";
 import CompanyPortal from "./components/CompanyPortal";
 import FloatingLauncher from "./components/FloatingLauncher";
@@ -886,6 +887,7 @@ function App() {
           </div>
         </div>
       </LiquidGlassModal>
+      <Analytics />
     </div>
   );
 }
