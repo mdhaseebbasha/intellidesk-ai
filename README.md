@@ -345,15 +345,16 @@ See [tests/README.md](tests/README.md) for test file coverage details.
 ## 13. Deployment Information
 
 > [!IMPORTANT]
-> **Current Hosting Transparency:** IntelliDesk AI is **not** permanently cloud-hosted end-to-end at this time.
+> **Hybrid Deployment:** IntelliDesk AI uses a **hybrid deployment**, not a fully cloud-hosted backend.
 
-- **Frontend (Vercel):** The React/Vite frontend is deployed on **Vercel** (`https://intellidesk-ai-tau.vercel.app` is included in `DEFAULT_CORS_ORIGINS` inside `backend/app/main.py`).
-- **Backend (Local + Cloudflare Quick Tunnel Demo):** The FastAPI backend, ChromaDB vector store, local `BAAI/bge-m3` embeddings, and SQLite database currently run on the **developer's local machine** and are exposed temporarily via a **Cloudflare Quick Tunnel** (`trycloudflare.com`) for live demonstrations.
-  - Because this uses a local process and a temporary tunnel, backend availability **depends on the local machine staying powered on and the tunnel process remaining active**.
-  - Quick Tunnel URLs change on every restart, requiring `VITE_API_BASE_URL` (on Vercel) and `APP_BASE_URL` (in `backend/.env`) to be updated accordingly.
-- **Container / Railway Preparation:** The local working directory also includes containerization prep files (`Dockerfile`, `.dockerignore`, `railway.toml`, `DEPLOYMENT.md`) for future single-container deployment on platforms such as Railway (note: `BAAI/bge-m3` + PyTorch requires ~4 GB RAM).
+- **Frontend (Vercel):** The React + Vite frontend is deployed on **Vercel** (`https://intellidesk-ai-tau.vercel.app` is allowed by default in `backend/app/main.py`).
+- **Backend, Database & AI Components (Local Windows Laptop):** The Python + FastAPI backend, SQLite database (`backend/data/intellidesk.db`), ChromaDB vector store (`backend/data/chroma_db`), and local `BAAI/bge-m3` embeddings (`backend/data/models`) run locally on a Windows laptop (with LLM inference routed to Groq).
+- **Connectivity (Cloudflare Quick Tunnel):** A **Cloudflare Quick Tunnel** (`cloudflared tunnel --url http://127.0.0.1:8000`) exposes the local FastAPI backend over HTTPS to the Vercel frontend.
+- **Operational Requirements:**
+  - The Windows laptop must remain **powered on, awake, and connected to the internet** while the live app is in use.
+  - Because Cloudflare Quick Tunnel assigns a **new URL on restart**, you must update `VITE_API_BASE_URL` in Vercel and **redeploy the Vercel frontend** whenever the tunnel restarts (and update `APP_BASE_URL` in `backend/.env` for manager approval email links).
 
-See [docs/deployment-guide.md](docs/deployment-guide.md) for full details.
+See [docs/deployment-guide.md](docs/deployment-guide.md) for step-by-step startup and Vercel update instructions.
 
 ---
 
@@ -369,8 +370,8 @@ See [docs/deployment-guide.md](docs/deployment-guide.md) for full details.
 ## 15. Known Limitations
 
 1. **No User Authentication / RBAC:** Chat, ticket lookup, and approval-trigger endpoints do not yet implement login, SSO, or JWT authorization. The *Meridian Workspace* portal displays static preview user details (`Sarah Jenkins`) and preview sidebar conversations (`RECENT_CONVERSATIONS`).
-2. **Demo Backend Availability:** The live backend relies on a local machine + Cloudflare Quick Tunnel rather than always-on cloud infrastructure.
-3. **Heavy Local Embedding Footprint:** `BAAI/bge-m3` with PyTorch requires ~2.2 GB disk cache and substantial memory (~4 GB RAM recommended for container deployments).
+2. **Hybrid Backend Availability:** Because the backend runs on a local Windows laptop behind a Cloudflare Quick Tunnel rather than always-on cloud hosting, uptime depends on the laptop staying powered on and connected, and tunnel restarts require updating `VITE_API_BASE_URL` and redeploying on Vercel.
+3. **Heavy Local Embedding Footprint:** `BAAI/bge-m3` with PyTorch requires ~2.2 GB disk cache and substantial memory (~4 GB RAM recommended).
 4. **No Automated CI/CD Pipeline Yet:** GitHub Actions workflows are not yet configured in `.github/workflows/`.
 5. **SQLite Concurrency:** SQLite fits single-instance demos well, while multi-worker production scaling would benefit from PostgreSQL.
 
@@ -378,7 +379,7 @@ See [docs/deployment-guide.md](docs/deployment-guide.md) for full details.
 
 ## 16. Future Enhancements
 
-- Permanent cloud backend hosting (e.g., Railway / Fly.io / AWS ECS with persistent volume or PostgreSQL + managed vector store).
+- Permanent cloud backend hosting with managed database and vector storage.
 - Enterprise SSO / OAuth2 / JWT authentication and role-based access control (Employee, Manager, IT Technician).
 - Persisted conversation history sidebar loading from SQLite `conversations` and `messages` tables.
 - Admin dashboard for viewing open escalation tickets, SLA timers, and knowledge-base PDF uploads.

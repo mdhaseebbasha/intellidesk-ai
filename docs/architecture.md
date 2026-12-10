@@ -57,7 +57,7 @@ flowchart LR
 - Lifespan hook initializes SQLite tables and additive migrations via `init_db()` and optionally starts a daemon thread (`_ingest_knowledge_base_if_empty`) when `AUTO_INGEST_ON_EMPTY=true`.
 - Configures `CORSMiddleware` with `DEFAULT_CORS_ORIGINS` (`https://intellidesk-ai-tau.vercel.app`) plus `CORS_ALLOW_ORIGINS`.
 - Registers 9 API routers under `/api` and a `GET /health` endpoint.
-- Optionally serves `frontend/dist` static assets and SPA fallback when built locally (used in single-container Docker deployments).
+- Optionally serves `frontend/dist` static assets and SPA fallback if a built frontend bundle exists locally.
 - Provides structured JSON error responses for HTTP exceptions, Pydantic validation errors (`422`), and unhandled exceptions (`500`).
 
 ### 2.2 Multi-Agent Layer (`backend/app/agents/`)

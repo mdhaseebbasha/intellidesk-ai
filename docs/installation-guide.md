@@ -44,7 +44,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-> **Note on PyTorch:** `backend/requirements.txt` installs `sentence-transformers`, which pulls PyTorch. If you want a smaller CPU-only PyTorch wheel on Linux/Windows without CUDA libraries, install `torch` from the PyTorch CPU index before `pip install -r requirements.txt` (as shown in the root `Dockerfile`).
+> **Note on PyTorch:** `backend/requirements.txt` installs `sentence-transformers`, which pulls PyTorch. If you want a smaller CPU-only PyTorch wheel on Linux/Windows without CUDA libraries, install `torch` from the PyTorch CPU index before running `pip install -r requirements.txt`.
 
 ---
 
