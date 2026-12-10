@@ -22,3 +22,5 @@ backend/data/models/
 huggingface/
 *.safetensors
 *.bin
+
+scratch_edge_prof
