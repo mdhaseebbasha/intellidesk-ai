@@ -169,12 +169,11 @@ See [docs/system-workflow.md](docs/system-workflow.md) for detailed routing cond
 
 Actual UI screenshots can be placed in [`docs/screenshots/`](docs/screenshots/README.md) and linked here.
 
-| View | Preview Placeholder | Description |
-|---|---|---|
-| **Company Portal (*Meridian Workspace*)** | `[Screenshot placeholder: docs/screenshots/portal-home.png]` | Enterprise intranet landing page with floating assistant launcher. |
-| **IT Help Assistant Chat Modal** | `[Screenshot placeholder: docs/screenshots/assistant-chat.png]` | Liquid-glass chat modal showing grounded troubleshooting steps and citations. |
-| **Service Request & Manager Approval** | `[Screenshot placeholder: docs/screenshots/manager-approval.png]` | Ticket card with manager selection dropdown and status tracking. |
-| **Manager Confirmation Email Page** | `[Screenshot placeholder: docs/screenshots/approval-confirmation.png]` | Server-rendered HTML confirmation page (`GET /api/approvals/{token}`). |
+| View | Preview |
+|---|---|
+| Company Portal (Meridian Workspace) | <img src="docs/screenshots/Screenshot_2026-12-09-20-42-15-054_com.whatsapp-edit.jpg" width="420"> |
+| IT Help Assistant | <img src="docs/screenshots/Screenshot_2026-12-09-20-40-55-803_com.whatsapp-edit.jpg" width="420"> |
+| Grounded Answer (Software Request) | <img src="docs/screenshots/Screenshot_2026-12-09-20-41-55-450_com.whatsapp-edit.jpg" width="420"> |
 
 ---
 
